@@ -2,7 +2,7 @@
 
 Static HTML simulator for the AWS Certified Cloud Practitioner (CLF-C02) exam. Includes a timed 65-question exam mode and a study mode with per-option explanations, in Indonesian and English. Unofficial, not affiliated with AWS.
 
-**Live demo:** https://aws-ccp-simulator.vercel.app
+**Live demo:** https://aws-ccp-simulator-five.vercel.app
 
 ## Features
 
