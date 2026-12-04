@@ -410,6 +410,296 @@ body.exam .q{display:none}body.exam .q.active{display:block}body.study #btn-prev
     .qnav { gap: 5px; }
     .qnav a { font-size: 11px; }
   }
+
+  /* Centered header: language is central, progress shares the timer line. */
+  .bar {
+    justify-content: center;
+    text-align: center;
+  }
+  .bar > #ans-wrap {
+    order: 5;
+    margin-left: auto;
+  }
+  .bar > #timer {
+    order: 6;
+    margin-left: 0 !important;
+  }
+  .bar > #domain-pills {
+    order: 2;
+    width: 100%;
+    text-align: center;
+  }
+  .bar > .btn-grp:nth-of-type(1) {
+    order: 1;
+  }
+  .bar > .btn-grp:nth-of-type(2) {
+    order: 3;
+  }
+
+  @media (max-width: 640px) {
+    .bar {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .bar > .btn-grp:nth-of-type(1) {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: center;
+    }
+    #domain-pills {
+      grid-column: 1;
+      grid-row: 2;
+      justify-content: center;
+    }
+    .bar > .btn-grp:nth-of-type(2) {
+      grid-column: 1;
+      grid-row: 3;
+      width: min(100%, 480px);
+    }
+    /* Final row: answered count immediately to the left of the timer. */
+    .bar > #ans-wrap {
+      grid-column: 1;
+      grid-row: 4;
+      justify-self: center;
+      margin: 0;
+      color: var(--muted);
+    }
+    .timer {
+      grid-column: 1;
+      grid-row: 4;
+      justify-self: center;
+      margin-left: 116px !important;
+    }
+    /* Layer the compact status pair around the center without reserving a blank row. */
+    .bar { position: relative; }
+    .bar > #ans-wrap, .bar > #timer { align-self: center; }
+    .bar > #ans-wrap { transform: translateX(-49px); }
+    .bar > #timer { transform: translateX(48px); }
+  }
+
+  /* Final compact grid: every header group is centered; progress and time are one paired row. */
+  .bar {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 12px;
+    text-align: center;
+  }
+  .bar > .btn-grp:nth-of-type(1),
+  .bar > #domain-pills,
+  .bar > .btn-grp:nth-of-type(2) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .bar > .btn-grp:nth-of-type(1) { grid-row: 1; }
+  .bar > #domain-pills {
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .bar > .btn-grp:nth-of-type(2) { grid-row: 3; }
+  .bar > #ans-wrap {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: end;
+    margin: 0;
+    transform: none;
+  }
+  .bar > #timer {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: start;
+    margin: 0 !important;
+    transform: none;
+  }
+
+  @media (max-width: 640px) {
+    .bar {
+      grid-template-columns: max-content max-content;
+      justify-content: center;
+      justify-items: unset;
+      gap: 10px 8px;
+    }
+    .bar > .btn-grp:nth-of-type(1),
+    #domain-pills,
+    .bar > .btn-grp:nth-of-type(2) { grid-column: 1 / -1; }
+    .bar > .btn-grp:nth-of-type(1) { grid-row: 1; }
+    #domain-pills { grid-row: 2; justify-content: center; }
+    .bar > .btn-grp:nth-of-type(2) { grid-row: 3; }
+    .bar > #ans-wrap {
+      grid-column: 1;
+      grid-row: 4;
+      justify-self: end;
+      transform: none;
+    }
+    .bar > #timer {
+      grid-column: 2;
+      grid-row: 4;
+      justify-self: start;
+      transform: none;
+    }
+  }
+
+  /* Final header order: actions, compact language, domain summary, then outer-corner status. */
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px 12px;
+    text-align: center;
+  }
+  .bar > .btn-grp:nth-of-type(2) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .bar > .btn-grp:nth-of-type(1) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .bar > #domain-pills {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .bar > #ans-wrap {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+    margin: 0;
+  }
+  .bar > #timer {
+    grid-column: 3;
+    grid-row: 4;
+    justify-self: end;
+    margin: 0 !important;
+  }
+  .lang-btn {
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  @media (max-width: 640px) {
+    .bar {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 9px 8px;
+      padding: 13px 14px;
+    }
+    .bar > .btn-grp:nth-of-type(2) {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      width: min(100%, 480px);
+    }
+    .bar > .btn-grp:nth-of-type(1) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
+    }
+    #domain-pills {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-content: center;
+    }
+    .bar > #ans-wrap {
+      grid-column: 1;
+      grid-row: 4;
+      justify-self: start;
+      transform: none;
+    }
+    .bar > #timer {
+      grid-column: 3;
+      grid-row: 4;
+      justify-self: end;
+      transform: none;
+    }
+  }
+
+  /* Header order: domain summary → primary actions → answered | language | timer. */
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px 12px;
+    text-align: center;
+  }
+  .bar > #domain-pills {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .bar > .btn-grp:nth-of-type(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .bar > #ans-wrap {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    margin: 0;
+  }
+  .bar > .btn-grp:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: center;
+  }
+  .bar > #timer {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: end;
+    margin: 0 !important;
+  }
+  .lang-btn {
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  @media (max-width: 640px) {
+    .bar {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 9px 8px;
+      padding: 13px 14px;
+    }
+    #domain-pills {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-content: center;
+    }
+    .bar > .btn-grp:nth-of-type(2) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: min(100%, 480px);
+    }
+    .bar > #ans-wrap {
+      grid-column: 1;
+      grid-row: 3;
+      justify-self: start;
+      transform: none;
+    }
+    .bar > .btn-grp:nth-of-type(1) {
+      grid-column: 2;
+      grid-row: 3;
+      justify-self: center;
+    }
+    .bar > #timer {
+      grid-column: 3;
+      grid-row: 3;
+      justify-self: end;
+      transform: none;
+    }
+    .lang-btn { min-height: 32px; padding: 4px 7px; font-size: 10px; }
+  }
 </style>
 </head>
 <body>
