@@ -47,7 +47,3 @@ Answer keys and explanations were written independently and may contain mistakes
 ## Disclaimer
 
 This is an unofficial study project. It is not affiliated with, endorsed by or sponsored by Amazon Web Services. AWS, Amazon Web Services and AWS Certified Cloud Practitioner are trademarks of Amazon.com, Inc. or its affiliates. The questions are not real exam questions and passing this simulator does not guarantee passing the real exam.
-
-## License
-
-Add a license of your choice (for example MIT for the code).
