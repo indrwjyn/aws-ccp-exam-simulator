@@ -230,7 +230,7 @@ h1 { font-size: 22px; margin: 0 0 6px; }
   transition: width .2s;
 }
 .chk{margin-top:6px}.chk[disabled]{opacity:.5;cursor:default}
-body.study #timer,body.study #btn-pause,body.study .bottom-bar,body.study .progress-bar,body.study #ans-wrap,body.study .chk{display:none}
+body.study #timer,body.study #btn-pause,body.study .progress-bar,body.study #ans-wrap,body.study .chk,body.study #btn-prev,body.study #btn-next,body.study #btn-submit,body.study #txt-status{display:none}
 #menu{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
 .menu-box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:32px;max-width:460px;width:100%;text-align:center}
 .menu-box .btn{display:block;width:100%;margin-top:12px;padding:14px;font-size:15px}
@@ -331,6 +331,85 @@ body.exam .q{display:none}body.exam .q.active{display:block}body.study #btn-prev
     .bar > .btn-grp:nth-of-type(2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bottom-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+
+  /* v2 mobile exam shell: compact information hierarchy and a regular 10-column navigator. */
+  .pill.dom-1, .dom-tag.dom-1 { background: #ddf4ff; color: #0969da; }
+  .pill.dom-2, .dom-tag.dom-2 { background: #ffebe9; color: #cf222e; }
+  .pill.dom-3, .dom-tag.dom-3 { background: #fff8c5; color: #7d4e00; }
+  .pill.dom-4, .dom-tag.dom-4 { background: #dafbe1; color: #1a7f37; }
+
+  @media (max-width: 640px) {
+    /* One information row: progress at left, language control at right. */
+    .bar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 14px;
+    }
+    #domain-pills {
+      grid-column: 1 / -1;
+      gap: 6px;
+    }
+    .bar > .btn-grp:nth-of-type(1) {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+    .bar > .btn-grp:nth-of-type(2) {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    /* Menu and shuffle are the only header actions. Navigator lives below. */
+    .bar > .btn-grp:nth-of-type(2) .btn:nth-child(2),
+    .bar > .btn-grp:nth-of-type(2) .btn:nth-child(3) { display: none; }
+    .bar > .btn-grp:nth-of-type(2) .btn { font-size: 13px; }
+    .lang-btn { min-height: 38px; padding: 6px 10px; }
+
+    .qnav-box {
+      width: calc(100vw - 24px);
+      max-height: min(72vh, 520px);
+      padding: 16px;
+      border-radius: 14px;
+    }
+    .qnav-title {
+      padding-right: 52px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      text-transform: none;
+    }
+    .qnav {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .qnav a {
+      aspect-ratio: 1;
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    /* Study mode gets a persistent, uncluttered entry point to the navigator. */
+    body.study { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    body.study .bottom-bar {
+      grid-template-columns: 1fr;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    body.study .bottom-bar #btn-nav {
+      display: block;
+      min-height: 44px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .qnav { gap: 5px; }
+    .qnav a { font-size: 11px; }
+  }
 </style>
 </head>
 <body>
@@ -382,7 +461,7 @@ body.exam .q{display:none}body.exam .q.active{display:block}body.study #btn-prev
     <button class="btn ghost" id="btn-prev" onclick="goTo(cur - 1)">◀ Sebelumnya</button>
     <button class="btn ghost" id="btn-next" onclick="goTo(cur + 1)">Selanjutnya ▶</button>
     <button class="btn primary" id="btn-submit" onclick="submitQuiz()">Akhiri Ujian</button>
-    <button class="btn ghost" onclick="toggleNav()">🔢 Navigasi</button>
+    <button class="btn ghost" id="btn-nav" onclick="toggleNav()">🔢 Navigasi</button>
     <button class="btn ghost" onclick="scrollToTop()">⬆ Ke Atas</button>
     <span style="margin-left: auto; font-size: 13px; color: var(--muted);" id="txt-status">Silakan jawab 65 soal di atas, lalu klik <b>Akhiri Ujian</b></span>
   </div>
@@ -486,7 +565,7 @@ function renderPills() {
   const container = document.getElementById('domain-pills');
   container.innerHTML = DOMAIN_INFO.map(d => {
     const count = selected.filter(q => q.dom === d.id).length;
-    return `<span class="pill">D${d.id}: ${count} soal (${d.pct}%)</span>`;
+    return `<span class="pill dom-${d.id}">D${d.id}: ${count} soal (${d.pct}%)</span>`;
   }).join('');
 }
 
@@ -549,7 +628,7 @@ function renderQuestions() {
 
     return `
       <div class="q${i === cur ? ' active' : ''}" id="card${i}">
-        <div class="dom-tag">Domain ${q.dom}: ${domName}</div>
+        <div class="dom-tag dom-${q.dom}">Domain ${q.dom}: ${domName}</div>
         <h3 id="q-title-${i}">${i + 1}. ${qText}</h3>
         <div class="opts-container" id="opts-wrap-${i}">
           ${optHtml}
